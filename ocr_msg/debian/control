@@ -1,12 +1,12 @@
-Source: ros-jazzy-ocr-msg
+Source: ros-lyrical-ocr-msg
 Section: misc
 Priority: optional
 Maintainer: Chaochen Liang <chalia@qti.qualcomm.com>
-Build-Depends: debhelper-compat ( =13 ), ros-jazzy-ament-cmake, ros-jazzy-ament-lint-auto <!nocheck>, ros-jazzy-ament-lint-common <!nocheck>, ros-jazzy-rosidl-default-generators, ros-jazzy-std-msgs
+Build-Depends: debhelper-compat ( =13 ), ros-lyrical-ament-cmake, ros-lyrical-ament-lint-auto <!nocheck>, ros-lyrical-ament-lint-common <!nocheck>, ros-lyrical-rosidl-default-generators, ros-lyrical-std-msgs
 Homepage: 
 Standards-Version: 3.9.2
 
-Package: ros-jazzy-ocr-msg
+Package: ros-lyrical-ocr-msg
 Architecture: any
-Depends:${misc:Depends},ros-jazzy-std-msgs 
+Depends:${misc:Depends},ros-lyrical-std-msgs 
 Description: ocr service msg package
