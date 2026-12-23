@@ -6,11 +6,13 @@
 
   <a href="https://ubuntu.com/download/qualcomm-iot" target="_blank"><img src="https://img.shields.io/badge/Qualcomm%20Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Qualcomm Ubuntu"></a>
   <a href="https://docs.ros.org/en/jazzy/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Jazzy-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Jazzy"></a>
+  <a href="https://docs.ros.org/en/lyrical/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Lyrical-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Lyrical"></a>
 
 </div>
 
 > [!NOTE]
-> This repository is currently migrating to ROS 2 Lyrical. Documentation may still reference Jazzy, and some features may not be fully supported yet.
+> Supported ROS 2 distributions: Jazzy (Ubuntu 24.04) and Lyrical (Ubuntu 26.04). Commands below use
+> `<ros_distro>` as a placeholder: replace it with `jazzy` or `lyrical`.
 
 ---
 ## 👋 Overview
@@ -98,21 +100,27 @@ sudo apt update
 ### Install Debian Package
 
 ```bash
-sudo apt install ros-jazzy-ocr-service
+sudo apt install ros-<ros_distro>-ocr-service
 ```
 
-### Install Python Dependencies
+### Install OCR Dependencies
 
 ```bash
+sudo apt install tesseract-ocr
 pip3 install pytesseract
 ```
+
+> [!NOTE]
+> `pytesseract` is not available as a Debian package. If `pip3` reports an
+> `externally-managed-environment` error, install it into a virtual environment
+> created with `--system-site-packages` so the ROS Python packages stay visible.
 ---
 ## 🚀 Usage
 
 ```bash
 # Terminal 1: launch ocr_server
 export HOME=/home
-source /opt/ros/jazzy/setup.bash
+source /opt/ros/<ros_distro>/setup.bash
 ros2 run ocr_service ocr_server
 ```
 
@@ -133,14 +141,14 @@ ros2 run ocr_service ocr_server --ros-args \
 ```bash
 # Terminal 2: launch ocr_testnode
 export HOME=/home
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/<ros_distro>/setup.sh
 ros2 run ocr_service ocr_testnode --topic <image_topic> --picture <image_path>
 ```
 
 ```bash
 # Terminal 3: launch ocr_client
 export HOME=/home
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/<ros_distro>/setup.sh
 ros2 run ocr_service ocr_client <image_topic>
 ```
 
@@ -155,15 +163,25 @@ example, requesting `/camera/front/image_raw` returns
 ### Dependencies
 
 ```bash
-apt install ros-jazzy-example-interfaces ros-jazzy-ocr-msg python3-setuptools
+sudo apt install debhelper dh-python python3-all python3-setuptools python3-pytest \
+  tesseract-ocr ros-<ros_distro>-example-interfaces ros-<ros_distro>-cv-bridge \
+  ros-<ros_distro>-ament-cmake ros-<ros_distro>-rosidl-default-generators \
+  ros-<ros_distro>-rosidl-default-runtime ros-<ros_distro>-std-msgs
 ```
 
 ### Build OCR_Service
 
+Build and install the Debian packages, `ocr_msg` first:
+
 ```bash
 git clone https://github.com/qualcomm-qrb-ros/ocr_service.git
-colcon build
+cd ocr_service/ocr_msg && dpkg-buildpackage -us -uc -b
+sudo dpkg -i ../ros-<ros_distro>-ocr-msg_*.deb
+cd ../ocr_ros2node && dpkg-buildpackage -us -uc -b
+sudo dpkg -i ../ros-<ros_distro>-ocr-service_*.deb
 ```
+
+The `debian/` directories target Lyrical (Ubuntu 26.04) on `main`. For Jazzy, use the `jazzy` branch.
 
 ---
 
