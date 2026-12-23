@@ -179,8 +179,8 @@ class OcrService(AsyncNode):
         if processor is None:
             return
 
-        self.destroy_subscription(processor['subscription'])
-        self.destroy_publisher(processor['publisher'])
+        processor['subscription'].destroy()
+        processor['publisher'].destroy()
         self.get_logger().info(
             'Removed idle OCR topic: '
             f'{image_topic} -> {processor["output_topic"]}, '
